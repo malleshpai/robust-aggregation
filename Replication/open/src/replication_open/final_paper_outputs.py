@@ -60,7 +60,7 @@ def write_tables(res: dict, out_dir: Path) -> None:
         row["mu12"] = it["mu12"]
         row["alpha12"] = it["alpha12"]
         row["sp_group"] = group_label(it["sp_group"])
-        row["sp_p_one_sided"] = it["sp_p_one_sided"]
+        row["sp_p_paired"] = it["sp_p_paired"]
         rows.append(row)
     _write_csv(out_dir / "item_level.csv", rows)
 
@@ -140,7 +140,7 @@ def write_tables(res: dict, out_dir: Path) -> None:
     _write_csv(out_dir / "table_sp_replication.csv", [
         {"nft_id": i, "true_state": items[i]["true_state"], "n": items[i]["n"],
          "mu12_pct": 100 * items[i]["mu12"], "alpha12_pct": 100 * items[i]["alpha12"],
-         "sp_group": group_label(items[i]["sp_group"]), "p_one_sided": items[i]["sp_p_one_sided"]}
+         "sp_group": group_label(items[i]["sp_group"]), "p_paired": items[i]["sp_p_paired"]}
         for i in PAPER_NFT_ORDER
     ])
 

@@ -216,10 +216,9 @@ def compute_items(raw_data_path: Path = DEFAULT_RAW_DATA, true_state_path: Path 
         alpha12_i = p.beliefs_pop[:, 0] + p.beliefs_pop[:, 1]
         mu12 = float(mu12_i.mean())
         alpha12 = float(alpha12_i.mean())
-        # tab:sp_replication: one-sided one-sample t test of the individual alpha_(1&2)
-        # reports against the null mean mu12, in the direction of the observed difference.
-        sp_alt = "less" if mu12 > alpha12 else "greater"
-        sp_p = float(stats.ttest_1samp(alpha12_i, mu12, alternative=sp_alt).pvalue)
+        # tab:sp_replication: two-sided paired t test of the within-participant difference
+        # between first- and second-order low-price (Ranges 1&2) probabilities.
+        sp_p = float(stats.ttest_rel(mu12_i, alpha12_i).pvalue)
 
         items[nft_id] = {
             "nft_id": nft_id,
@@ -235,7 +234,7 @@ def compute_items(raw_data_path: Path = DEFAULT_RAW_DATA, true_state_path: Path 
             "mu12": mu12,
             "alpha12": alpha12,
             "sp_group": sp_binary_group(mu12, alpha12),
-            "sp_p_one_sided": sp_p,
+            "sp_p_paired": sp_p,
         }
     return items
 
@@ -651,6 +650,8 @@ def flat_values(res: dict) -> dict:
         v[f"tab:sp_replication/nft{i}/mu12_pct"] = 100.0 * it["mu12"]
         v[f"tab:sp_replication/nft{i}/alpha12_pct"] = 100.0 * it["alpha12"]
         v[f"tab:sp_replication/nft{i}/sp_group"] = group_label(it["sp_group"])
-        v[f"tab:sp_replication/nft{i}/p_one_sided"] = it["sp_p_one_sided"]
+        v[f"tab:sp_replication/nft{i}/p_paired"] = it["sp_p_paired"]
+    # Appendix F.8 text: NFTs whose paired difference is not significant at the 5% level.
+    v["tab:sp_replication/n_not_significant_5pct"] = sum(items[i]["sp_p_paired"] >= 0.05 for i in PAPER_NFT_ORDER)
 
     return v

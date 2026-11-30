@@ -58,10 +58,9 @@ requires it to be below 1e-12; the report notes the value this run obtains.
 
 ## Notes on the rules behind specific numbers
 
-- `tab:sp_replication` p-values: one-sided one-sample t test of the individual reports
-  alpha_i(1&2) against the null mean mu_hat(1&2), in the direction of the observed difference. (Testing
-  mu_i(1&2) against the mean of alpha(1&2), as `paper_tables.py` does for the original submission,
-  gives different p-values that do not match the final paper.)
+- `tab:sp_replication` p-values: two-sided paired t test of the within-participant difference
+  mu_i(1&2) - alpha_i(1&2) between first- and second-order low-price probabilities. (The original
+  submission reported one-sided p-values; `paper_tables.py` still reproduces those.)
 - First-stage F: classical F for the six quiz indicators with (6, n-7) degrees of freedom on all
   participants who rated the NFT; "retained" counts participants with no negative fitted first-order
   probability.

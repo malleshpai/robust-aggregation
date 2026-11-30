@@ -299,9 +299,9 @@ belief about state $\omega_1$ in the population when the true state is $%
 \end{equation}
 
 where $\varepsilon_i$ captures individual reporting errors, cognitive
-limitations, or rounding mistakes.\footnote{As in Procedure~\ref{proc:pmba2}, the population average includes agent $i$'s own belief. This shifts her forecast by $\frac1n\bigl(p_{i1}-\sum_k p_{ik}\bar\mu_k\bigr)$, i.e. a bias of the kind covered in Section~\ref{sec:bias}, with $|b_i|\le 1/n$. Alternatively, one can ask agents to forecast the average belief of the \emph{other} agents, as we do in Section~\ref{sec:experiment}.}
+limitations, or rounding mistakes.\footnote{As in Procedure~\ref{proc:pmba2}, the population average includes agent $i$'s own belief. This shifts her forecast by $\frac1n\bigl(p_{i1}-\sum_k p_{ik}\bar\mu_k\bigr)$, i.e. a bias of the kind covered in Section~\ref{sec:bias}, with $|b_i|\le 1/n$. Alternatively, one can ask agents to forecast the average belief of the \emph{other} agents.}
 
-Equation~\eqref{eq:struct_LR_multi} is linear in the agent's own beliefs, so the unknown means $\bar\mu_k$ can be estimated by regressing forecasts on beliefs. \cite{libgober2025wisdom} also uses a regression of this sort. In a common-prior model with conditionally i.i.d.\ signals, he elicits experts' beliefs about the state and about the distribution of beliefs in the population, and recovers the information structure by regression (and the prior, via an eigenvector equation, under an additional irreducibility condition). We only need the state-dependent population means (a smaller object), since our goal is to identify the state. This section adds a finite-sample analysis of the regression (Proposition~\ref{prop:linear:finite} and Section~\ref{sec:bias}), which we then implement in Section~\ref{sec:experiment}.
+Equation~\eqref{eq:struct_LR_multi} is linear in the agent's own beliefs, so the unknown means $\bar\mu_k$ can be estimated by regressing forecasts on beliefs. \cite{libgober2025wisdom} also uses a regression of this sort. In particular, he regresses forecasts of the population share receiving a given signal on experts' posterior beliefs. If the resulting signal probabilities are distinct across states, the observed share identifies the state (p.~820). We only need the state-dependent population means (a smaller object), since our goal is to identify the state. This section adds a finite-sample analysis of the regression (Proposition~\ref{prop:linear:finite} and Section~\ref{sec:bias}), which we then implement in Section~\ref{sec:experiment}.
 
 \begin{remark}
 
@@ -595,7 +595,7 @@ Participants from the National University of Singapore (NUS) were recruited thro
 \subsubsection{Belief Elicitation Task}
 The main task consisted of evaluating the price range of digital artworks (NFTs). For each participant, 10 NFTs from a pool of 20 were randomly chosen and presented visually. Participants were required to allocate 100\% probability across four clearly defined price intervals: SGD 0--250, SGD 250--7,500, SGD 7,500--21,500, and SGD 21,500 and above. The complete list of NFTs used in the experiment, along with their actual prices and assigned ranges, is provided in Table~\ref{tab:nft_list} in the appendix.
 
-After providing their own belief assessment, participants subsequently provided a separate estimation regarding the average probability distribution they believed other participants would assign to the same price intervals. This dual assessment is crucial for PMBA: the first-order beliefs (personal assessments) and second-order beliefs (expectations about others) provide the two key inputs that PMBA uses to aggregate information and identify the true state.
+After providing their own belief assessment, participants subsequently provided a separate estimation regarding the average probability distribution they believed other participants would assign to the same price intervals. This dual assessment is crucial for PMBA: the first-order beliefs (personal assessments) and second-order beliefs (expectations of the group's average belief) provide the two key inputs that PMBA uses to aggregate information and identify the true state.
 
 \subsubsection{Knowledge Assessment}
 Prior to belief elicitation, participants completed a brief knowledge assessment comprising six multiple-choice questions about cryptocurrencies and NFTs. These questions were designed to assess baseline familiarity without revealing information about specific NFT prices or market distributions. We use the quiz answers as instruments below. Their validity requires an exclusion restriction.
@@ -1074,7 +1074,7 @@ We can now state the following result.
 Consider the set of information structures $p \in \Delta^{KL}$ that satisfy Assumption~\ref{ass:InfStrAPMBA}. For $\lambda_{\Delta^{KL}}$-almost every information structure, the state identified by the \emph{Approximate Population-Mean-Based Aggregation} (Procedure~\ref{proc:lipmba}) coincides with the realized  state almost surely.
 \end{theorem}
 
-Thus, within a natural class of information structures (conditional i.i.d.\ signals), the Approximate PMBA procedure correctly identifies the state.\footnote{The assumption of a finite signal support is made to establish the result for measure-theoretic genericity. For a general signal space,  we expect the same result to hold for topological genericity, but we do not pursue this here.} The generic aspect of the result assures that there exists a partition of the agents such that the set of group averages forms a matrix of full rank. In implementation, one can search over data-driven partitions (e.g., bins in first-order belief space) and use any partition whose sample group-mean matrix is full rank.
+Thus, within a natural class of information structures (conditional i.i.d.\ signals), the Approximate PMBA procedure correctly identifies the state.\footnote{The assumption of a finite signal support is made to establish the result for measure-theoretic genericity. For a general signal space,  we expect the same result to hold for topological genericity, but we do not pursue this here.} The generic aspect of the result assures that there exists a partition of the agents such that the set of group averages forms a matrix of full rank. In implementation, one can search over data-driven partitions (e.g., bins in first-order belief space) and use any partition of first-order beliefs whose limiting matrix of group-mean beliefs has full rank.
 \par
 To provide intuition for the proof, note that the information structure $p \in \Delta^{KL}$ can be represented by a $K \times L$
 matrix where the entry $p_{hj}$ corresponds to the probability of a joint realization of signal $h$
@@ -1204,7 +1204,7 @@ By Lemmas~\ref{lem:misspec2} and~\ref{lem:misspec}, and the maintained assumptio
     \left( \begin{array}{c} \bar{\alpha}_{N_1} \\ \bar{\alpha}_{N_2} \\ \vdots\\ \bar{\alpha}_{N_L}
     \end{array}     \right) \label{eqn:mainstep4misspec}
     \end{align}
-Here $M$ is the $L\times L$ matrix whose $k$-th row is the group mean vector $\mathbb{E}[\hat{\mu}_{N_k}]$; since Procedure~\ref{proc:lipmba} identifies the realized state absent misspecification, the matrix $M$ is of full rank and hence invertible. This system reveals the following noisy state-dependent average beliefs of state $\omega_1$, $(\check{\mu}_{\omega_1}(\omega_1), \check{\mu}_{\omega_1}(\omega_2), \ldots, \check{\mu}_{\omega_1}(\omega_L))$. For Procedure~\ref{proc:lipmba} to select the realized state we require that the recovered mean for the true state is closer to the true state-contingent mean than that for any other state; i.e., for each state $\omega$ we have that
+Here $M$ is the $L\times L$ matrix whose $k$-th row is the group mean vector $\mathbb{E}[\hat{\mu}_{N_k}]$; by the choice of partition in Step~3 of Procedure~\ref{proc:lipmba}, the matrix $M$ is of full rank and hence invertible. This system reveals the following noisy state-dependent average beliefs of state $\omega_1$, $(\check{\mu}_{\omega_1}(\omega_1), \check{\mu}_{\omega_1}(\omega_2), \ldots, \check{\mu}_{\omega_1}(\omega_L))$. For Procedure~\ref{proc:lipmba} to select the realized state we require that the recovered mean for the true state is closer to the true state-contingent mean than that for any other state; i.e., for each state $\omega$ we have that
 \begin{equation*}
     \left\vert \check{\mu}_{\omega_1}(\omega)-\bar{\mu}_{\omega_1}(\omega )\right\vert <\left\vert 
 \check{\mu}_{\omega_1}(\omega')-\bar{\mu}_{\omega_1}(\omega )\right\vert 
@@ -1607,7 +1607,7 @@ and any $k$. In this example, Lipman considers the hierarchy of belief
 induced by common knowledge that player $1$ assigns probability $2/3$ to $%
 \omega _{1}$ and player $2$ assigns probability $1/3$ to $\omega _{1}$. Such
 a type does not admit a common prior. However, Lipman shows that the model below, which has a uniform common prior, admits a state $\left(
-\sigma_{1},1\right) $ where the players have the same belief as that of the common knowledge type described above, up to any finite order $m$.
+\sigma_{1},1\right) $ where the players have the same belief as that of the common knowledge type described above, through order two in the model below.
 
 The prior for the players is the uniform distribution over the extended states, i.e.: 
 \[
@@ -1694,11 +1694,11 @@ shift\textquotedblright\ the probability which $\mu $ assigns to $\left(
 \sigma_{1},1\right) $ to the additional state $\left( \sigma_{1},1\right) ^{\prime }$.
 This additional state helps us preserve the first-order belief of player $2$
 at $\Pi _{2}^{\prime }\left( \sigma_{1},1\right) $ at $1/3$, while we
-decrease the probability $\left( \sigma_{1},4\right) $ to $0$ to preserve the
+halve the weights of $\left( \sigma_{1},4\right) ^{\prime }$ and $\left( \sigma_{1},3\right) ^{\prime }$ to preserve the
 first-order belief of player $1$ at $\Pi _{1}^{\prime }\left( \left(
 \sigma_{1},4\right) ^{\prime }\right) $. This takes care of the states to the
 left of $\left( \sigma_{1},1\right) $. For states to the right, we double the
-probability of $\left( \sigma_{2},2\right) $, $\left( \sigma_{2},3\right) $, and $%
+weights (before normalization) of $\left( \sigma_{1},2\right) $, $\left( \sigma_{2},3\right) $, and $%
 \left( \sigma_{2},4\right) $, so that the first-order belief of player $1$ at $\Pi
 _{1}^{\prime }\left( \sigma_{1},1\right) $ and the first-order belief of player $2
 $ at $\Pi_{2}^{\prime }\left( \sigma_{1},1\right) $ are also preserved. Therefore, just eliciting the first two orders of beliefs, we cannot distinguish between the model corresponding to $\mu$ (under which the posterior would be that both states are equally likely), and $\mu'$ (under which the posterior would be that the state is $\omega_2$ for sure). 
@@ -1790,7 +1790,7 @@ We assign probability $\tfrac{x}{2}$ to each of these \textquotedblleft
 left\textquotedblright\ states.
 
 \item The number of states without $^{\prime }$ excluding $\left(
-\sigma_{1},1\right) $ and $\left( \sigma_{2},1\right) $ (i.e., $\left( \sigma_{2},2\right) $
+\sigma_{1},1\right) $ and $\left( \sigma_{2},1\right) $ (i.e., $\left( \sigma_{1},2\right) $
 and states in $\Pi _{1}\left( \sigma_{2},k\right) $ where $k=2^{n-1}+1,\ldots,2^{n}$
 and $n=2,4,\ldots,m-1$) is: 
 \[
@@ -1803,7 +1803,7 @@ right\textquotedblright\ states.
 \begin{align*}
 &3x + y \frac{x}{2} + (y+1) 2x = 1,\\
 \implies & x = \frac{2}{10 + 5y} ,\\
-\implies &x=\frac{1}{5\times2^{m}}\text{.} 
+\implies &x=\frac{1}{5\times2^{m-1}}\text{.} 
 \end{align*}
 \end{enumerate}
  In summary, observe that as desired, we have that
@@ -1821,7 +1821,7 @@ _{2}\left( \sigma_{1},1\right) \right) ^{m}\text{.}
 Clearly, we can flip left and right to construct another model\ $\Pi
 _{1}^{\prime \prime }$ and $\Pi _{2}^{\prime \prime }$ with 
 \begin{eqnarray*}
-\mu ^{\prime }\left( \omega _{1}|\left( \Pi _{1}^{\prime \prime }\left(
+\mu ^{\prime \prime }\left( \omega _{1}|\left( \Pi _{1}^{\prime \prime }\left(
 \sigma_{1},1\right) ,\Pi _{2}^{\prime \prime }\left( \sigma_{1},1\right) \right)
 ^{m}\right) &=&1\text{;} \\
 \left( \Pi _{1}^{\prime \prime }\left( \sigma_{1},1\right) ,\Pi _{2}^{\prime
@@ -1836,8 +1836,7 @@ shifting\textquotedblright\ out the probability which $\mu $ assigns to $%
 \left( \sigma_{1},1\right) $, we can preserve the higher-order beliefs of $\Pi
 _{1}\left( \sigma_{1},1\right) $ and $\Pi _{2}\left( \sigma_{1},1\right) $ as long as
 we can preserve the first-order belief at every partition cell except for $%
-\Pi _{1}\left( \sigma_{2},2^{m}\right) $ and $\Pi _{2}\left( \sigma_{1},2^{m}\right)
-^{\prime }$. 
+\Pi _{1}^{\prime }\left( \left( \sigma_{2},2^{m}\right) ^{\prime }\right) $ and $\Pi _{2}^{\prime }\left( \sigma_{1},2^{m}\right)$. 
 
 \section{\texorpdfstring{ Counterexample to SP}{Counterexample to SP} for multiple states}\label{app:counterex}
 
@@ -1917,19 +1916,19 @@ In this subsection, we discuss how our PMBA procedure can be adjusted to environ
         \hat{\alpha} = \frac1n \sum_{i=1}^n a_i,
     \end{align*}
     which converges almost surely to $\bar{\alpha}(\omega):=\lim_{n\to\infty}\frac1n\sum_{i=1}^nP(a_i=1\mid\omega)$ (which we assume exists, as for $\bar\mu(\omega)$) under Assumption~\ref{ass:1}.
-    \item Select $2$ agents, A and B, such that $a_A \neq a_B$. Elicit from each of these agents $i=A,B$ their belief $\mu_i$ and their expectation of the average report in the population, i.e., denoting $s_{i}$ as the signal seen by agent $i$, elicit for each $i =A,B$:
+    \item Select $2$ agents, A and B, such that $a_A \neq a_B$. Once the first pair with different actions is observed, keep that pair fixed as $n$ increases. Elicit from each of these agents $i=A,B$ their belief $\mu_i$ and their expectation of the average report in the population, i.e., denoting $s_{i}$ as the signal seen by agent $i$, elicit for each $i =A,B$:
     \begin{align*}
         \alpha_i = \mathbb{E}\left[\frac1n \sum_{j= 1}^n a_j \bigg| s_i\right],
 \end{align*}
     with $n$ matching the sample size in Step~1.
-    \item Calculate $\bar{\alpha}(\omega_1), \bar{\alpha}(\omega_2)$ as:
+    \item Estimate $\bar{\alpha}(\omega_1), \bar{\alpha}(\omega_2)$ by:
 \begin{align}
- &  \left( \begin{array}{c} \bar{\alpha}(\omega_1)\\ \bar{\alpha}(\omega_2) \end{array}\right)  = \left( \begin{array}{cc} \mu_{A} & 1-\mu_{A}\\ \mu_{B} & 1-\mu_{B}  \end{array} \right)^{-1} 
+ &  \left( \begin{array}{c} \widehat{\alpha}_n(\omega_1)\\ \widehat{\alpha}_n(\omega_2) \end{array}\right)  = \left( \begin{array}{cc} \mu_{A} & 1-\mu_{A}\\ \mu_{B} & 1-\mu_{B}  \end{array} \right)^{-1} 
     \left( \begin{array}{c} \alpha_A \\ \alpha_{B}
     \end{array}     \right) \label{eqn:mainstep3}
     \end{align}
 Note that the right-hand side is elicited from agents directly; and since $\mu_A \neq \mu_B$, the middle matrix is invertible.
-\item Recover the state by comparing $\hat{\alpha}$ calculated in Step~1 with $\bar{\alpha}(\cdot)$ calculated above. The state of the world is the $\omega$ for which $\bar{\alpha}(\omega)$ is closest to $\hat{\alpha}$.
+\item Recover the state by comparing $\hat{\alpha}$ calculated in Step~1 with $\widehat{\alpha}_n(\cdot)$ estimated above. The state of the world is the $\omega$ for which $\widehat{\alpha}_n(\omega)$ is closest to $\hat{\alpha}$.
 \end{enumerate}
 With sufficiently large samples, Assumption~\ref{ass:noherding} and the law of large numbers ensure that the empirical objects in Steps~1--2 concentrate around their population counterparts so that the final comparison identifies the true state.
   \end{minipage}
@@ -1960,7 +1959,11 @@ Under Assumption~\ref{ass:1}, by the proof of Lemma~\ref{lemma:beliefsconcentrat
 \[
 \hat\alpha=\frac1n\sum_{i=1}^n a_i \to_{a.s.} \bar\alpha(\omega),
 \]
-where $\bar\alpha(\omega)$ is the state-contingent population average action. Assumption~\ref{ass:noherding} implies that $\bar\alpha(\omega)\in[\delta,1-\delta]$, so almost surely there exist agents $A,B$ with different actions and hence different beliefs; thus, the $2\times2$ matrix in Step~3 is invertible. By the law of iterated expectations, the two equations in Step~3 recover $(\bar\alpha(\omega_1),\bar\alpha(\omega_2))$. Assumption~\ref{ass:absep} then guarantees that Step~4 separates states uniquely as $n$ grows. Therefore the procedure identifies the true state almost surely.
+where $\bar\alpha(\omega)$ is the state-contingent population average action. Assumption~\ref{ass:noherding} implies that $\bar\alpha(\omega)\in[\delta,1-\delta]$, so almost surely there exist agents $A,B$ with different actions and hence different beliefs; thus, the $2\times2$ matrix in Step~3 is invertible. For each fixed $i=A,B$, conditional dominated convergence, as in the proof of Theorem~\ref{thm:pmba}, gives
+\[
+\mathbb{E}\left[\frac1n\sum_{j=1}^n a_j \,\middle|\, s_i\right]\longrightarrow\mu_i\bar\alpha(\omega_1)+(1-\mu_i)\bar\alpha(\omega_2)\quad\text{almost surely}.
+\]
+Since the matrix in~\eqref{eqn:mainstep3} is fixed and invertible, $\widehat{\alpha}_n(\omega_k)\to\bar\alpha(\omega_k)$ almost surely for $k=1,2$. Since $\hat\alpha\to\bar\alpha(\omega)$ almost surely and the two limiting rates are distinct by Assumption~\ref{ass:absep}, Step~4 selects the true state for all sufficiently large $n$, almost surely.
 \end{proof}
 
 
@@ -2663,7 +2666,7 @@ NFT & $n$ & Retained & Range 1 & Range 2 & Range 3 \\
 
 \subsection{Replication of Surprisingly Popular Procedure}
 
- This subsection replicates the Surprisingly Popular (SP) procedure using our experimental data. Table~\ref{tab:sp_replication} shows the SP predictions for each NFT, comparing the average first-order beliefs with the average second-order beliefs to determine which states are ``surprisingly popular'' and providing statistical tests for the significance of these differences.
+ This subsection replicates the Surprisingly Popular (SP) procedure using our experimental data. Table~\ref{tab:sp_replication} shows the SP predictions for each NFT, comparing the average first-order beliefs with the average second-order beliefs to determine which states are ``surprisingly popular'' and providing statistical tests for the significance of these differences. For 17 of the 20 NFTs, the difference between the two means is not statistically significant at the 5\% level in an item-specific two-sided paired $t$-test.
 
 \begin{table}[htbp]\centering
 \scriptsize
@@ -2677,70 +2680,70 @@ NFT & $n$ & Retained & Range 1 & Range 2 & Range 3 \\
 \textbf{NFT} & \textbf{True State (Range)} & $\hat{\mu}_{(1\&2)}$ & \textbf{Mean of }$\alpha_{(1\&2)}$ & \textbf{SP Prediction}\\
 \midrule
 2 & 1\&2 (1) & 68.73\% & 69.93\% & 3\&4 \\
-   \textit{(N=103)} & & & (0.3139) & \\
+   \textit{(N=103)} & & & (0.4753) & \\
 
 11 & 1\&2 (1) & 63.32\% & 62.52\% & 1\&2 \\
-    \textit{(N=99)} & & & (0.3973) & \\
+    \textit{(N=99)} & & & (0.6558) & \\
 
 17 & 1\&2 (1) & 80.10\% & 77.34\% & 1\&2 \\
-   \textit{(N=94)} & & & (0.1251) & \\
+   \textit{(N=94)} & & & (0.1246) & \\
 
 18 & 1\&2 (1) & 48.74\% & 45.84\% & 1\&2 \\
-   \textit{(N=99)} & & & (0.1577) & \\
+   \textit{(N=99)} & & & (0.1382) & \\
 \midrule
 7 & 1\&2 (2) & 77.27\% & 78.16\% & 3\&4 \\
-  \textit{(N=97)} & & & (0.3506) & \\
+  \textit{(N=97)} & & & (0.6247) & \\
 
 8 & 1\&2 (2) & 65.39\% & 66.99\% & 3\&4 \\
-   \textit{(N=96)} & & & (0.2805) & \\
+   \textit{(N=96)} & & & (0.4479) & \\
 
 9 & 1\&2 (2) & 65.03\% & 60.72\% & 1\&2 \\
-   \textit{(N=93)} & & & (0.0864) & \\
+   \textit{(N=93)} & & & (0.0275) & \\
 
 10 & 1\&2 (2) & 75.25\% & 75.73\% & 3\&4 \\
-    \textit{(N=97)} & & & (0.4268) & \\
+    \textit{(N=97)} & & & (0.8328) & \\
 
 13 & 1\&2 (2) & 59.95\% & 61.73\% & 3\&4 \\
-    \textit{(N=102)} & & & (0.2943) & \\
+    \textit{(N=102)} & & & (0.4815) & \\
 
 15 & 1\&2 (2) & 75.48\% & 70.10\% & 1\&2 \\
-    \textit{(N=100)} & & & (0.0254) & \\
+    \textit{(N=100)} & & & (0.0035) & \\
 
 19 & 1\&2 (2) & 77.39\% & 73.41\% & 1\&2 \\
-    \textit{(N=104)} & & & (0.0713) & \\
+    \textit{(N=104)} & & & (0.0558) & \\
 \midrule
 1 & 3\&4 (3) & 65.93\% & 64.62\% & 1\&2 \\
-   \textit{(N=102)} & & & (0.3261) & \\
+   \textit{(N=102)} & & & (0.4224) & \\
 
 4 & 3\&4 (3) & 73.74\% & 75.15\% & 3\&4 \\
-   \textit{(N=100)} & & & (0.2875) & \\
+   \textit{(N=100)} & & & (0.4983) & \\
 
 6 & 3\&4 (3) & 72.64\% & 72.36\% & 1\&2 \\
-   \textit{(N=100)} & & & (0.4562) & \\
+   \textit{(N=100)} & & & (0.8902) & \\
 
 12 & 3\&4 (3) & 56.52\% & 51.82\% & 1\&2 \\
-    \textit{(N=101)} & & & (0.0586) & \\
+    \textit{(N=101)} & & & (0.0072) & \\
 
 14 & 3\&4 (3) & 80.86\% & 80.41\% & 1\&2 \\
-   \textit{(N=98)} & & & (0.4291) & \\
+   \textit{(N=98)} & & & (0.8352) & \\
 \midrule
 3 & 3\&4 (4) & 54.24\% & 57.20\% & 3\&4 \\
-  \textit{(N=101)} & & & (0.1874) & \\
+  \textit{(N=101)} & & & (0.2927) & \\
 
 5 & 3\&4 (4) & 77.07\% & 77.17\% & 3\&4 \\
-  \textit{(N=101)} & & & (0.4839) & \\
+  \textit{(N=101)} & & & (0.9477) & \\
 
 16 & 3\&4 (4) & 72.01\% & 74.99\% & 3\&4 \\
-   \textit{(N=100)} & & & (0.1236) & \\
+   \textit{(N=100)} & & & (0.1378) & \\
 
 20 & 3\&4 (4) & 64.76\% & 62.74\% & 1\&2 \\
-    \textit{(N=103)} & & & (0.2470) & \\
+    \textit{(N=103)} & & & (0.3330) & \\
 
 \bottomrule
 \end{tabular}
 
 \begin{tablenotes}[flushleft]\footnotesize
-\item \textit{Notes:} This table shows the belief-based binary SP comparison. We group the four price ranges into two: ``low prices'' (Ranges 1 \& 2) and ``high prices'' (Ranges 3 \& 4). For each NFT, the number in parentheses is the one-sided $p$-value for testing whether $\hat{\mu}_{(1\&2)}-\text{Mean}(\alpha_{(1\&2)})=0$. These tests compare reported means within each item. They are not tests of classification accuracy.
+\item \textit{Notes:} This table shows the belief-based binary SP comparison. We group the four price ranges into two: ``low prices'' (Ranges 1 \& 2) and ``high prices'' (Ranges 3 \& 4). For each NFT, the $p$-value beneath the mean second-order report is from a two-sided paired $t$-test of whether the mean within-participant difference between first- and second-order low-price probabilities is zero. These tests compare reported means within each item. They are not tests of classification accuracy.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}

@@ -1,6 +1,6 @@
 {
-  "n_checked": 1280,
-  "n_matches": 1280,
+  "n_checked": 1281,
+  "n_matches": 1281,
   "n_mismatches": 0,
   "mismatches": [],
   "results": [
@@ -8013,9 +8013,9 @@
       "ok": true
     },
     {
-      "key": "tab:sp_replication/nft2/p_one_sided",
-      "expected": 0.3139,
-      "got": 0.3138633030240489,
+      "key": "tab:sp_replication/nft2/p_paired",
+      "expected": 0.4753,
+      "got": 0.47530636076106586,
       "decimals": 4,
       "ok": true
     },
@@ -8048,9 +8048,9 @@
       "ok": true
     },
     {
-      "key": "tab:sp_replication/nft11/p_one_sided",
-      "expected": 0.3973,
-      "got": 0.3972654436492635,
+      "key": "tab:sp_replication/nft11/p_paired",
+      "expected": 0.6558,
+      "got": 0.6557880358574841,
       "decimals": 4,
       "ok": true
     },
@@ -8083,9 +8083,9 @@
       "ok": true
     },
     {
-      "key": "tab:sp_replication/nft17/p_one_sided",
-      "expected": 0.1251,
-      "got": 0.12505714984407254,
+      "key": "tab:sp_replication/nft17/p_paired",
+      "expected": 0.1246,
+      "got": 0.1245904505898842,
       "decimals": 4,
       "ok": true
     },
@@ -8118,9 +8118,9 @@
       "ok": true
     },
     {
-      "key": "tab:sp_replication/nft18/p_one_sided",
-      "expected": 0.1577,
-      "got": 0.15773650051385268,
+      "key": "tab:sp_replication/nft18/p_paired",
+      "expected": 0.1382,
+      "got": 0.13823192594107653,
       "decimals": 4,
       "ok": true
     },
@@ -8153,9 +8153,9 @@
       "ok": true
     },
     {
-      "key": "tab:sp_replication/nft7/p_one_sided",
-      "expected": 0.3506,
-      "got": 0.35058324728125617,
+      "key": "tab:sp_replication/nft7/p_paired",
+      "expected": 0.6247,
+      "got": 0.6246502713615688,
       "decimals": 4,
       "ok": true
     },
@@ -8188,9 +8188,9 @@
       "ok": true
     },
     {
-      "key": "tab:sp_replication/nft8/p_one_sided",
-      "expected": 0.2805,
-      "got": 0.2804731444824671,
+      "key": "tab:sp_replication/nft8/p_paired",
+      "expected": 0.4479,
+      "got": 0.44789234209252177,
       "decimals": 4,
       "ok": true
     },
@@ -8223,9 +8223,9 @@
       "ok": true
     },
     {
-      "key": "tab:sp_replication/nft9/p_one_sided",
-      "expected": 0.0864,
-      "got": 0.08637142109469721,
+      "key": "tab:sp_replication/nft9/p_paired",
+      "expected": 0.0275,
+      "got": 0.027513127922645455,
       "decimals": 4,
       "ok": true
     },
@@ -8258,9 +8258,9 @@
       "ok": true
     },
     {
-      "key": "tab:sp_replication/nft10/p_one_sided",
-      "expected": 0.4268,
-      "got": 0.42680601455453726,
+      "key": "tab:sp_replication/nft10/p_paired",
+      "expected": 0.8328,
+      "got": 0.8328238756109265,
       "decimals": 4,
       "ok": true
     },
@@ -8293,9 +8293,9 @@
       "ok": true
     },
     {
-      "key": "tab:sp_replication/nft13/p_one_sided",
-      "expected": 0.2943,
-      "got": 0.2942508506340918,
+      "key": "tab:sp_replication/nft13/p_paired",
+      "expected": 0.4815,
+      "got": 0.4814758342875171,
       "decimals": 4,
       "ok": true
     },
@@ -8328,9 +8328,9 @@
       "ok": true
     },
     {
-      "key": "tab:sp_replication/nft15/p_one_sided",
-      "expected": 0.0254,
-      "got": 0.025438641459362126,
+      "key": "tab:sp_replication/nft15/p_paired",
+      "expected": 0.0035,
+      "got": 0.0035331113798109984,
       "decimals": 4,
       "ok": true
     },
@@ -8363,9 +8363,9 @@
       "ok": true
     },
     {
-      "key": "tab:sp_replication/nft19/p_one_sided",
-      "expected": 0.0713,
-      "got": 0.071309693272585,
+      "key": "tab:sp_replication/nft19/p_paired",
+      "expected": 0.0558,
+      "got": 0.055828554400571974,
       "decimals": 4,
       "ok": true
     },
@@ -8398,9 +8398,9 @@
       "ok": true
     },
     {
-      "key": "tab:sp_replication/nft1/p_one_sided",
-      "expected": 0.3261,
-      "got": 0.32611081142001763,
+      "key": "tab:sp_replication/nft1/p_paired",
+      "expected": 0.4224,
+      "got": 0.42241390525232836,
       "decimals": 4,
       "ok": true
     },
@@ -8433,9 +8433,9 @@
       "ok": true
     },
     {
-      "key": "tab:sp_replication/nft4/p_one_sided",
-      "expected": 0.2875,
-      "got": 0.28747330384269776,
+      "key": "tab:sp_replication/nft4/p_paired",
+      "expected": 0.4983,
+      "got": 0.4982973608833643,
       "decimals": 4,
       "ok": true
     },
@@ -8468,9 +8468,9 @@
       "ok": true
     },
     {
-      "key": "tab:sp_replication/nft6/p_one_sided",
-      "expected": 0.4562,
-      "got": 0.4562492641734257,
+      "key": "tab:sp_replication/nft6/p_paired",
+      "expected": 0.8902,
+      "got": 0.890155934065296,
       "decimals": 4,
       "ok": true
     },
@@ -8503,9 +8503,9 @@
       "ok": true
     },
     {
-      "key": "tab:sp_replication/nft12/p_one_sided",
-      "expected": 0.0586,
-      "got": 0.05856720264742815,
+      "key": "tab:sp_replication/nft12/p_paired",
+      "expected": 0.0072,
+      "got": 0.007184454875247794,
       "decimals": 4,
       "ok": true
     },
@@ -8538,9 +8538,9 @@
       "ok": true
     },
     {
-      "key": "tab:sp_replication/nft14/p_one_sided",
-      "expected": 0.4291,
-      "got": 0.42911011532276655,
+      "key": "tab:sp_replication/nft14/p_paired",
+      "expected": 0.8352,
+      "got": 0.8351996225054978,
       "decimals": 4,
       "ok": true
     },
@@ -8573,9 +8573,9 @@
       "ok": true
     },
     {
-      "key": "tab:sp_replication/nft3/p_one_sided",
-      "expected": 0.1874,
-      "got": 0.1873679033940595,
+      "key": "tab:sp_replication/nft3/p_paired",
+      "expected": 0.2927,
+      "got": 0.29265588124133274,
       "decimals": 4,
       "ok": true
     },
@@ -8608,9 +8608,9 @@
       "ok": true
     },
     {
-      "key": "tab:sp_replication/nft5/p_one_sided",
-      "expected": 0.4839,
-      "got": 0.48389621707624914,
+      "key": "tab:sp_replication/nft5/p_paired",
+      "expected": 0.9477,
+      "got": 0.9476924052231197,
       "decimals": 4,
       "ok": true
     },
@@ -8643,9 +8643,9 @@
       "ok": true
     },
     {
-      "key": "tab:sp_replication/nft16/p_one_sided",
-      "expected": 0.1236,
-      "got": 0.12361328191031964,
+      "key": "tab:sp_replication/nft16/p_paired",
+      "expected": 0.1378,
+      "got": 0.1377900657817772,
       "decimals": 4,
       "ok": true
     },
@@ -8678,10 +8678,17 @@
       "ok": true
     },
     {
-      "key": "tab:sp_replication/nft20/p_one_sided",
-      "expected": 0.247,
-      "got": 0.24698468072726806,
+      "key": "tab:sp_replication/nft20/p_paired",
+      "expected": 0.333,
+      "got": 0.333048305960827,
       "decimals": 4,
+      "ok": true
+    },
+    {
+      "key": "tab:sp_replication/n_not_significant_5pct",
+      "expected": 17,
+      "got": 17,
+      "decimals": null,
       "ok": true
     },
     {

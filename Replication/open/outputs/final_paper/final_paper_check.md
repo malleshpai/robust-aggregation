@@ -4,8 +4,8 @@ Expected values are the numbers printed in `paper/main.tex`, transcribed in
 `src/replication_open/final_paper_expectations.py`. A rounded number matches when the
 computed value rounds to it at the printed precision.
 
-- Quantities checked: **1280**
-- Matches: **1280**
+- Quantities checked: **1281**
+- Matches: **1281**
 - Mismatches: **0**
 
 ## By table, figure or paragraph
@@ -31,7 +31,7 @@ computed value rounds to it at the printed precision.
 | `alternative-matching` | 331 | 331 |
 | `tab:rob1` | 175 | 175 |
 | `tab:nft_list` | 60 | 60 |
-| `tab:sp_replication` | 100 | 100 |
+| `tab:sp_replication` | 101 | 101 |
 
 ## Mismatches
 
@@ -1190,102 +1190,103 @@ None.
 | `tab:sp_replication/nft2/mu12_pct` | 68.73 | 68.7282 | yes |
 | `tab:sp_replication/nft2/alpha12_pct` | 69.93 | 69.9296 | yes |
 | `tab:sp_replication/nft2/sp_group` | 3&4 | 3&4 | yes |
-| `tab:sp_replication/nft2/p_one_sided` | 0.3139 | 0.313863 | yes |
+| `tab:sp_replication/nft2/p_paired` | 0.4753 | 0.475306 | yes |
 | `tab:sp_replication/nft11/n` | 99 | 99 | yes |
 | `tab:sp_replication/nft11/mu12_pct` | 63.32 | 63.3232 | yes |
 | `tab:sp_replication/nft11/alpha12_pct` | 62.52 | 62.5177 | yes |
 | `tab:sp_replication/nft11/sp_group` | 1&2 | 1&2 | yes |
-| `tab:sp_replication/nft11/p_one_sided` | 0.3973 | 0.397265 | yes |
+| `tab:sp_replication/nft11/p_paired` | 0.6558 | 0.655788 | yes |
 | `tab:sp_replication/nft17/n` | 94 | 94 | yes |
 | `tab:sp_replication/nft17/mu12_pct` | 80.1 | 80.1011 | yes |
 | `tab:sp_replication/nft17/alpha12_pct` | 77.34 | 77.3447 | yes |
 | `tab:sp_replication/nft17/sp_group` | 1&2 | 1&2 | yes |
-| `tab:sp_replication/nft17/p_one_sided` | 0.1251 | 0.125057 | yes |
+| `tab:sp_replication/nft17/p_paired` | 0.1246 | 0.12459 | yes |
 | `tab:sp_replication/nft18/n` | 99 | 99 | yes |
 | `tab:sp_replication/nft18/mu12_pct` | 48.74 | 48.7374 | yes |
 | `tab:sp_replication/nft18/alpha12_pct` | 45.84 | 45.8384 | yes |
 | `tab:sp_replication/nft18/sp_group` | 1&2 | 1&2 | yes |
-| `tab:sp_replication/nft18/p_one_sided` | 0.1577 | 0.157737 | yes |
+| `tab:sp_replication/nft18/p_paired` | 0.1382 | 0.138232 | yes |
 | `tab:sp_replication/nft7/n` | 97 | 97 | yes |
 | `tab:sp_replication/nft7/mu12_pct` | 77.27 | 77.268 | yes |
 | `tab:sp_replication/nft7/alpha12_pct` | 78.16 | 78.1649 | yes |
 | `tab:sp_replication/nft7/sp_group` | 3&4 | 3&4 | yes |
-| `tab:sp_replication/nft7/p_one_sided` | 0.3506 | 0.350583 | yes |
+| `tab:sp_replication/nft7/p_paired` | 0.6247 | 0.62465 | yes |
 | `tab:sp_replication/nft8/n` | 96 | 96 | yes |
 | `tab:sp_replication/nft8/mu12_pct` | 65.39 | 65.3854 | yes |
 | `tab:sp_replication/nft8/alpha12_pct` | 66.99 | 66.9896 | yes |
 | `tab:sp_replication/nft8/sp_group` | 3&4 | 3&4 | yes |
-| `tab:sp_replication/nft8/p_one_sided` | 0.2805 | 0.280473 | yes |
+| `tab:sp_replication/nft8/p_paired` | 0.4479 | 0.447892 | yes |
 | `tab:sp_replication/nft9/n` | 93 | 93 | yes |
 | `tab:sp_replication/nft9/mu12_pct` | 65.03 | 65.0323 | yes |
 | `tab:sp_replication/nft9/alpha12_pct` | 60.72 | 60.7183 | yes |
 | `tab:sp_replication/nft9/sp_group` | 1&2 | 1&2 | yes |
-| `tab:sp_replication/nft9/p_one_sided` | 0.0864 | 0.0863714 | yes |
+| `tab:sp_replication/nft9/p_paired` | 0.0275 | 0.0275131 | yes |
 | `tab:sp_replication/nft10/n` | 97 | 97 | yes |
 | `tab:sp_replication/nft10/mu12_pct` | 75.25 | 75.2474 | yes |
 | `tab:sp_replication/nft10/alpha12_pct` | 75.73 | 75.734 | yes |
 | `tab:sp_replication/nft10/sp_group` | 3&4 | 3&4 | yes |
-| `tab:sp_replication/nft10/p_one_sided` | 0.4268 | 0.426806 | yes |
+| `tab:sp_replication/nft10/p_paired` | 0.8328 | 0.832824 | yes |
 | `tab:sp_replication/nft13/n` | 102 | 102 | yes |
 | `tab:sp_replication/nft13/mu12_pct` | 59.95 | 59.951 | yes |
 | `tab:sp_replication/nft13/alpha12_pct` | 61.73 | 61.7304 | yes |
 | `tab:sp_replication/nft13/sp_group` | 3&4 | 3&4 | yes |
-| `tab:sp_replication/nft13/p_one_sided` | 0.2943 | 0.294251 | yes |
+| `tab:sp_replication/nft13/p_paired` | 0.4815 | 0.481476 | yes |
 | `tab:sp_replication/nft15/n` | 100 | 100 | yes |
 | `tab:sp_replication/nft15/mu12_pct` | 75.48 | 75.48 | yes |
 | `tab:sp_replication/nft15/alpha12_pct` | 70.1 | 70.1 | yes |
 | `tab:sp_replication/nft15/sp_group` | 1&2 | 1&2 | yes |
-| `tab:sp_replication/nft15/p_one_sided` | 0.0254 | 0.0254386 | yes |
+| `tab:sp_replication/nft15/p_paired` | 0.0035 | 0.00353311 | yes |
 | `tab:sp_replication/nft19/n` | 104 | 104 | yes |
 | `tab:sp_replication/nft19/mu12_pct` | 77.39 | 77.3942 | yes |
 | `tab:sp_replication/nft19/alpha12_pct` | 73.41 | 73.4135 | yes |
 | `tab:sp_replication/nft19/sp_group` | 1&2 | 1&2 | yes |
-| `tab:sp_replication/nft19/p_one_sided` | 0.0713 | 0.0713097 | yes |
+| `tab:sp_replication/nft19/p_paired` | 0.0558 | 0.0558286 | yes |
 | `tab:sp_replication/nft1/n` | 102 | 102 | yes |
 | `tab:sp_replication/nft1/mu12_pct` | 65.93 | 65.9314 | yes |
 | `tab:sp_replication/nft1/alpha12_pct` | 64.62 | 64.6176 | yes |
 | `tab:sp_replication/nft1/sp_group` | 1&2 | 1&2 | yes |
-| `tab:sp_replication/nft1/p_one_sided` | 0.3261 | 0.326111 | yes |
+| `tab:sp_replication/nft1/p_paired` | 0.4224 | 0.422414 | yes |
 | `tab:sp_replication/nft4/n` | 100 | 100 | yes |
 | `tab:sp_replication/nft4/mu12_pct` | 73.74 | 73.74 | yes |
 | `tab:sp_replication/nft4/alpha12_pct` | 75.15 | 75.15 | yes |
 | `tab:sp_replication/nft4/sp_group` | 3&4 | 3&4 | yes |
-| `tab:sp_replication/nft4/p_one_sided` | 0.2875 | 0.287473 | yes |
+| `tab:sp_replication/nft4/p_paired` | 0.4983 | 0.498297 | yes |
 | `tab:sp_replication/nft6/n` | 100 | 100 | yes |
 | `tab:sp_replication/nft6/mu12_pct` | 72.64 | 72.64 | yes |
 | `tab:sp_replication/nft6/alpha12_pct` | 72.36 | 72.36 | yes |
 | `tab:sp_replication/nft6/sp_group` | 1&2 | 1&2 | yes |
-| `tab:sp_replication/nft6/p_one_sided` | 0.4562 | 0.456249 | yes |
+| `tab:sp_replication/nft6/p_paired` | 0.8902 | 0.890156 | yes |
 | `tab:sp_replication/nft12/n` | 101 | 101 | yes |
 | `tab:sp_replication/nft12/mu12_pct` | 56.52 | 56.5248 | yes |
 | `tab:sp_replication/nft12/alpha12_pct` | 51.82 | 51.8218 | yes |
 | `tab:sp_replication/nft12/sp_group` | 1&2 | 1&2 | yes |
-| `tab:sp_replication/nft12/p_one_sided` | 0.0586 | 0.0585672 | yes |
+| `tab:sp_replication/nft12/p_paired` | 0.0072 | 0.00718445 | yes |
 | `tab:sp_replication/nft14/n` | 98 | 98 | yes |
 | `tab:sp_replication/nft14/mu12_pct` | 80.86 | 80.8571 | yes |
 | `tab:sp_replication/nft14/alpha12_pct` | 80.41 | 80.4143 | yes |
 | `tab:sp_replication/nft14/sp_group` | 1&2 | 1&2 | yes |
-| `tab:sp_replication/nft14/p_one_sided` | 0.4291 | 0.42911 | yes |
+| `tab:sp_replication/nft14/p_paired` | 0.8352 | 0.8352 | yes |
 | `tab:sp_replication/nft3/n` | 101 | 101 | yes |
 | `tab:sp_replication/nft3/mu12_pct` | 54.24 | 54.2376 | yes |
 | `tab:sp_replication/nft3/alpha12_pct` | 57.2 | 57.198 | yes |
 | `tab:sp_replication/nft3/sp_group` | 3&4 | 3&4 | yes |
-| `tab:sp_replication/nft3/p_one_sided` | 0.1874 | 0.187368 | yes |
+| `tab:sp_replication/nft3/p_paired` | 0.2927 | 0.292656 | yes |
 | `tab:sp_replication/nft5/n` | 101 | 101 | yes |
 | `tab:sp_replication/nft5/mu12_pct` | 77.07 | 77.0693 | yes |
 | `tab:sp_replication/nft5/alpha12_pct` | 77.17 | 77.1693 | yes |
 | `tab:sp_replication/nft5/sp_group` | 3&4 | 3&4 | yes |
-| `tab:sp_replication/nft5/p_one_sided` | 0.4839 | 0.483896 | yes |
+| `tab:sp_replication/nft5/p_paired` | 0.9477 | 0.947692 | yes |
 | `tab:sp_replication/nft16/n` | 100 | 100 | yes |
 | `tab:sp_replication/nft16/mu12_pct` | 72.01 | 72.01 | yes |
 | `tab:sp_replication/nft16/alpha12_pct` | 74.99 | 74.99 | yes |
 | `tab:sp_replication/nft16/sp_group` | 3&4 | 3&4 | yes |
-| `tab:sp_replication/nft16/p_one_sided` | 0.1236 | 0.123613 | yes |
+| `tab:sp_replication/nft16/p_paired` | 0.1378 | 0.13779 | yes |
 | `tab:sp_replication/nft20/n` | 103 | 103 | yes |
 | `tab:sp_replication/nft20/mu12_pct` | 64.76 | 64.7573 | yes |
 | `tab:sp_replication/nft20/alpha12_pct` | 62.74 | 62.7354 | yes |
 | `tab:sp_replication/nft20/sp_group` | 1&2 | 1&2 | yes |
-| `tab:sp_replication/nft20/p_one_sided` | 0.247 | 0.246985 | yes |
+| `tab:sp_replication/nft20/p_paired` | 0.333 | 0.333048 | yes |
+| `tab:sp_replication/n_not_significant_5pct` | 17 | 17 | yes |
 | `tab:nft_list/nft1/sgd_price_in_range` | True | True | yes |
 | `tab:nft_list/nft1/sgd_equals_eth_times_rate` | True | True | yes |
 | `tab:nft_list/nft2/sgd_price_in_range` | True | True | yes |
